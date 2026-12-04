@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-heading">
+  <div><p class="eyebrow">PREFERÊNCIAS</p><h1>Personalização</h1><p class="page-description">Ajuste a aparência e o comportamento do Conecta Escola neste navegador.</p></div>
+</section>
+<p id="settings-notice" class="notice" role="status" aria-live="polite"></p>
+{# Cada <details> funciona como uma pasta acessível que abre apenas suas opções. #}
+<div class="settings-folders">
+  <details class="setting-folder panel" open>
+    <summary><span class="folder-leading"><span class="settings-symbol" aria-hidden="true">◐</span><span><span class="folder-kicker">APARÊNCIA</span><strong>Aparência e tema</strong></span></span><span class="folder-chevron" aria-hidden="true">⌄</span></summary>
+    <div class="folder-content"><p class="panel-copy">Escolha um tema claro, escuro ou acompanhe a preferência do dispositivo.</p>
+      <label class="setting-control">Tema da interface<select id="setting-theme"><option value="system">Usar configuração do dispositivo</option><option value="light">Claro</option><option value="dark">Escuro</option></select></label>
+    </div>
+  </details>
+  <details class="setting-folder panel">
+    <summary><span class="folder-leading"><span class="settings-symbol settings-symbol-green" aria-hidden="true">▤</span><span><span class="folder-kicker">PORTARIA</span><strong>Registros recentes</strong></span></span><span class="folder-chevron" aria-hidden="true">⌄</span></summary>
+    <div class="folder-content"><p class="panel-copy">Quantidade exibida na página principal. O histórico continua mostrando todos os registros.</p>
+      <label class="setting-control">Mostrar no painel<select id="setting-limit"><option value="5">5 registros</option><option value="10">10 registros (padrão)</option><option value="20">20 registros</option><option value="50">50 registros</option></select></label>
+    </div>
+  </details>
+  <details class="setting-folder panel">
+    <summary><span class="folder-leading"><span class="settings-symbol settings-symbol-blue" aria-hidden="true">⟳</span><span><span class="folder-kicker">ATUALIZAÇÃO</span><strong>Atualização automática</strong></span></span><span class="folder-chevron" aria-hidden="true">⌄</span></summary>
+    <div class="folder-content"><p class="panel-copy">Atualiza as listas visíveis sem recarregar a página.</p>
+      <label class="setting-control">Intervalo<select id="setting-refresh"><option value="0">Desativada</option><option value="60">A cada 1 minuto</option><option value="300">A cada 5 minutos</option></select></label>
+    </div>
+  </details>
+  <details class="setting-folder panel">
+    <summary><span class="folder-leading"><span class="settings-symbol settings-symbol-orange" aria-hidden="true">i</span><span><span class="folder-kicker">DADOS E PRIVACIDADE</span><strong>Preferências deste navegador</strong></span></span><span class="folder-chevron" aria-hidden="true">⌄</span></summary>
+    <div class="folder-content"><p class="panel-copy">Tema, quantidade de registros e intervalo ficam salvos neste navegador. Os registros escolares continuam no banco de dados e dependem das permissões do sistema.</p></div>
+  </details>
+</div>
+<div class="settings-actions"><button class="button button-quiet" id="restaurar-padroes" type="button">Restaurar configurações padrão</button><span>As alterações são salvas automaticamente.</span></div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='configuracoes.js') }}" defer></script>{% endblock %}

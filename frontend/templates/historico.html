@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-heading">
+  <div><p class="eyebrow">CONSULTA COMPLETA</p><h1>Histórico de acessos</h1><p class="page-description">Todos os registros, com filtros por dia, pessoa e movimento.</p></div>
+  <a class="button button-primary heading-action" href="{{ url_for('pagina_portaria') }}#registrar-acesso">＋ Novo acesso</a>
+</section>
+<p id="history-notice" class="notice" role="status" aria-live="polite"></p>
+<section class="panel filter-panel">
+  <form id="history-form" class="history-filters">
+    <label>Data (deixe vazio para todas)<input type="date" name="data"></label>
+    <label>Categoria<select name="tipo_pessoa"><option value="">Todas</option><option value="aluno">Aluno</option><option value="visitante">Visitante</option></select></label>
+    <label>Movimento<select name="movimento"><option value="">Todos</option><option value="entrada">Entrada</option><option value="saida">Saída</option></select></label>
+    <button class="button button-primary" type="submit">Filtrar</button>
+    <button class="button button-quiet" id="limpar-filtros" type="button">Limpar</button>
+  </form>
+</section>
+<section class="panel activity-panel history-panel">
+  <div class="activity-heading"><div><p class="eyebrow">REGISTROS</p><h2 id="history-title">Todos os acessos</h2><p class="panel-copy" id="history-count">Carregando histórico…</p></div></div>
+  <div class="table-wrap"><table><thead><tr><th scope="col">Data e horário</th><th scope="col">Pessoa</th><th scope="col">Categoria</th><th scope="col">Movimento</th></tr></thead><tbody id="history-rows"><tr><td colspan="4" class="empty-cell">Carregando histórico…</td></tr></tbody></table></div>
+  <div class="load-more-wrap"><button class="button button-quiet" id="carregar-mais" type="button" hidden>Carregar mais registros</button></div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='historico.js') }}" defer></script>{% endblock %}

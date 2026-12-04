@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-heading">
+  <div><p class="eyebrow">CANAL DA ESCOLA</p><h1>Comunicados</h1><p class="page-description">Crie avisos e consulte o histórico em um mural acessível.</p></div>
+</section>
+<p id="announcement-notice" class="notice" role="status" aria-live="polite"></p>
+<section class="communications-grid">
+  {# Esta etapa salva no mural; envio a responsáveis depende de destinatários e permissões. #}
+  <section class="panel communication-compose">
+    <div class="panel-heading"><div><p class="eyebrow">NOVO AVISO</p><h2>Escrever comunicado</h2></div><span class="panel-step">01</span></div>
+    <p class="panel-copy">O back salva o comunicado no histórico. A entrega por WhatsApp, e-mail ou outro canal ainda depende da integração do serviço de envio.</p>
+    <form id="announcement-form" class="form-stack">
+      <label for="announcement-title">Título<input id="announcement-title" name="titulo" maxlength="180" required placeholder="Ex.: Reunião de responsáveis"></label>
+      <label for="announcement-message">Mensagem<textarea id="announcement-message" name="mensagem" maxlength="4000" rows="7" required placeholder="Escreva o aviso com linguagem simples e direta."></textarea></label>
+      <label for="announcement-audience">Público<select id="announcement-audience" name="publico_alvo"><option value="todos">Todas as famílias</option><option value="turma">Uma turma</option></select></label>
+      <label id="announcement-class-wrap" for="announcement-class" hidden>Turma<select id="announcement-class" name="turma_id"><option value="">Carregando turmas…</option></select></label>
+      <label for="announcement-audio">Áudio (opcional)<input id="announcement-audio" name="audio" type="file" accept="audio/*"><span class="field-hint">Até 10 MB. O back também precisa disponibilizar a reprodução dos arquivos salvos.</span></label>
+      <div class="communication-form-footer"><span id="message-count" class="field-hint">0 / 4000</span><button class="button button-primary" type="submit">Salvar no mural <span aria-hidden="true">→</span></button></div>
+    </form>
+  </section>
+  <section class="panel communication-history">
+    <div class="activity-heading"><div><p class="eyebrow">HISTÓRICO</p><h2>Comunicados recentes</h2><p class="panel-copy">Mensagens podem ser ouvidas em voz alta neste dispositivo.</p></div></div>
+    <div id="announcement-list" class="announcement-list" aria-live="polite"><p class="management-empty">Carregando comunicados…</p></div>
+  </section>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='comunicados.js') }}" defer></script>{% endblock %}

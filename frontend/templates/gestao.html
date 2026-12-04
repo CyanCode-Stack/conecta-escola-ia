@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-heading">
+  <div><p class="eyebrow">ACOMPANHAMENTO ESCOLAR</p><h1>Gestão escolar</h1><p class="page-description">Turmas, aulas planejadas e frequência reunidas em um só lugar.</p></div>
+</section>
+<p id="management-notice" class="notice" role="status" aria-live="polite"></p>
+{# Os indicadores ficam vazios até a API acadêmica entregar dados reais e autorizados. #}
+<section class="metrics management-metrics" aria-label="Resumo da gestão">
+  <article class="metric-card metric-green"><div class="metric-top"><span>Turmas ativas</span><span class="metric-icon" aria-hidden="true">▦</span></div><strong id="metric-classes">—</strong><small>turmas cadastradas</small></article>
+  <article class="metric-card metric-blue"><div class="metric-top"><span>Aulas previstas</span><span class="metric-icon" aria-hidden="true">◷</span></div><strong id="metric-planned">—</strong><small>no período selecionado</small></article>
+  <article class="metric-card metric-orange"><div class="metric-top"><span>Aulas realizadas</span><span class="metric-icon" aria-hidden="true">✓</span></div><strong id="metric-completed">—</strong><small>no período selecionado</small></article>
+  <article class="metric-card metric-violet"><div class="metric-top"><span>Frequência para atenção</span><span class="metric-icon" aria-hidden="true">!</span></div><strong id="metric-attention">—</strong><small>casos sinalizados</small></article>
+</section>
+<section class="management-grid">
+  <article class="panel management-panel">
+    <div class="panel-heading"><div><p class="eyebrow">PLANEJAMENTO</p><h2>Aulas previstas e realizadas</h2></div><span class="panel-icon" aria-hidden="true">◷</span></div>
+    <p class="panel-copy">Compare a carga horária por turma e componente para encontrar diferenças.</p>
+    <div class="table-wrap"><table><thead><tr><th scope="col">Turma</th><th scope="col">Componente</th><th scope="col">Previstas</th><th scope="col">Realizadas</th><th scope="col">Diferença</th></tr></thead><tbody id="lesson-rows"><tr><td colspan="5" class="empty-cell">Aguardando dados acadêmicos do backend.</td></tr></tbody></table></div>
+  </article>
+  <article class="panel management-panel">
+    <div class="panel-heading"><div><p class="eyebrow">FREQUÊNCIA</p><h2>Casos para acompanhar</h2></div><span class="panel-icon" aria-hidden="true">!</span></div>
+    <p class="panel-copy">A equipe poderá acompanhar alertas sem expor nomes em indicadores gerais.</p>
+    <div id="attendance-alerts" class="management-empty">Os alertas aparecem aqui quando a frequência estiver integrada.</div>
+  </article>
+  <article class="panel management-panel management-actions">
+    <div class="panel-heading"><div><p class="eyebrow">RELATÓRIOS</p><h2>Checklists e conferências</h2></div><span class="panel-icon" aria-hidden="true">▤</span></div>
+    <p class="panel-copy">Prepare a conferência semestral por curso, turma, componente e carga horária.</p>
+    <button class="button button-secondary" id="import-siepe-toggle" type="button" aria-expanded="false" aria-controls="siepe-import-form">Importar planilha SIEPE</button>
+    <form id="siepe-import-form" class="form-stack" hidden>
+      <label for="siepe-csv">Arquivo CSV<input id="siepe-csv" name="arquivo" type="file" accept=".csv,text/csv" required></label>
+      <button class="button button-primary" type="submit">Importar turmas e alunos</button>
+    </form>
+    <button class="button button-quiet" type="button" disabled title="Aguardando integração do backend">Gerar checklist semestral</button>
+    <button class="button button-quiet" type="button" disabled title="Aguardando integração do backend">Exportar relatório</button>
+    <small class="pending-caption">A geração será habilitada após a integração dos dados acadêmicos.</small>
+  </article>
+  <article class="panel management-panel management-actions">
+    <div class="panel-heading"><div><p class="eyebrow">CONSULTA</p><h2>Assistente escolar</h2></div><span class="panel-icon" aria-hidden="true">✳</span></div>
+    <p class="panel-copy">Faça perguntas gerais sobre aulas e frequência. Não inclua nomes, matrículas ou outras informações pessoais.</p>
+    <form id="assistant-form" class="form-stack">
+      <label for="assistant-question">Pergunta<input id="assistant-question" name="pergunta" maxlength="300" required placeholder="Ex.: Como está o cumprimento das aulas?"></label>
+      <button class="button button-primary" type="submit">Consultar dados agregados</button>
+    </form>
+    <p id="assistant-answer" class="management-empty" role="status" aria-live="polite" hidden></p>
+  </article>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='gestao.js') }}" defer></script>{% endblock %}

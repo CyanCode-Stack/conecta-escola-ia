@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-heading">
+  <div><p class="eyebrow">OPERAÇÃO ESCOLAR</p><h1>Bom dia, equipe <span aria-hidden="true">✳</span></h1><p class="page-description">Acompanhe o movimento e registre os acessos de hoje.</p></div>
+  <a class="button button-primary heading-action" href="#registrar-acesso"><span aria-hidden="true">＋</span> Registrar acesso</a>
+</section>
+<p id="aviso" class="notice" role="status" aria-live="polite"></p>
+<section class="metrics" aria-label="Indicadores de hoje">
+  <article class="metric-card metric-green"><div class="metric-top"><span>Entradas</span><span class="metric-icon" aria-hidden="true">↘</span></div><strong id="total-entradas">—</strong><small>registros hoje</small></article>
+  <article class="metric-card metric-orange"><div class="metric-top"><span>Saídas</span><span class="metric-icon" aria-hidden="true">↗</span></div><strong id="total-saidas">—</strong><small>registros hoje</small></article>
+  <article class="metric-card metric-blue"><div class="metric-top"><span>Alunos ativos</span><span class="metric-icon" aria-hidden="true">◉</span></div><strong id="total-alunos">—</strong><small>no cadastro</small></article>
+  <article class="metric-card metric-violet"><div class="metric-top"><span>Turmas ativas</span><span class="metric-icon" aria-hidden="true">◇</span></div><strong id="total-visitantes">—</strong><small>no cadastro</small></article>
+</section>
+<div class="workspace-grid">
+  <section class="panel access-panel" id="registrar-acesso">
+    <div class="panel-heading"><div><p class="eyebrow">NOVO REGISTRO</p><h2>Registrar acesso</h2></div><span class="panel-step">01</span></div>
+    <p class="panel-copy">Selecione a pessoa e o tipo de movimento.</p>
+    <form id="form-acesso" class="form-stack">
+      <div class="form-row two-columns">
+        <label>Tipo de pessoa<select name="tipo_pessoa" id="tipo-pessoa"><option value="aluno">Aluno</option><option value="visitante">Visitante</option></select></label>
+        <label>Movimento<select name="movimento"><option value="entrada">Entrada</option><option value="saida">Saída</option></select></label>
+      </div>
+      <label id="campo-aluno">Aluno<select name="aluno_id" id="aluno-select"><option value="">Carregando alunos…</option></select></label>
+      <label id="campo-visitante" hidden>Nome do visitante<input name="nome_visitante" maxlength="150" autocomplete="off" placeholder="Digite o nome completo"></label>
+      <button class="button button-primary submit-button" type="submit">Confirmar registro <span aria-hidden="true">→</span></button>
+    </form>
+    <div class="privacy-note"><span aria-hidden="true">⌑</span><p>Use somente dados fictícios enquanto o sistema estiver em desenvolvimento.</p></div>
+  </section>
+  <section class="panel student-panel" id="novo-aluno">
+    <div class="panel-heading"><div><p class="eyebrow">CADASTRO RÁPIDO</p><h2>Novo aluno</h2></div><span class="panel-icon" aria-hidden="true">＋</span></div>
+    <p class="panel-copy">O cadastro usa os campos exigidos pelo SIEPE.</p>
+    <form id="form-aluno" class="form-stack">
+      <label>Matrícula SIEPE<input name="matricula_siepe" required maxlength="40" autocomplete="off"></label>
+      <label>Nome completo<input name="nome" required maxlength="150" autocomplete="off" placeholder="Ex.: Ana Oliveira"></label>
+      <label>Turma<select name="turma_id" id="turma-select" required><option value="">Carregando turmas…</option></select></label>
+      <label>Nome do responsável<input name="responsavel_nome" required maxlength="150" autocomplete="off"></label>
+      <label>Telefone do responsável<input name="responsavel_telefone" required maxlength="30" autocomplete="tel"></label>
+      <button class="button button-secondary submit-button" type="submit">Cadastrar aluno <span aria-hidden="true">＋</span></button>
+    </form>
+    <div class="student-tip"><span class="tip-mark" aria-hidden="true">✦</span><p>O cadastro aparece na lista de alunos do formulário de acesso.</p></div>
+  </section>
+</div>
+<section class="panel activity-panel">
+  <div class="activity-heading"><div><p class="eyebrow">ACOMPANHAMENTO</p><h2><span id="recent-limit-label">10</span> movimentações mais recentes</h2><p class="panel-copy">Ajuste a quantidade em Configurações ou abra o histórico completo.</p></div><div class="activity-actions"><a class="button button-quiet" href="{{ url_for('pagina_historico') }}">Ver histórico completo <span aria-hidden="true">→</span></a><button class="button button-quiet" id="atualizar" type="button">⟳ Atualizar</button></div></div>
+  <div class="table-wrap"><table><thead><tr><th scope="col">Data e horário</th><th scope="col">Pessoa</th><th scope="col">Categoria</th><th scope="col">Movimento</th></tr></thead><tbody id="lista-acessos"><tr><td colspan="4" class="empty-cell">Carregando movimentações…</td></tr></tbody></table></div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='portaria.js') }}" defer></script>{% endblock %}
