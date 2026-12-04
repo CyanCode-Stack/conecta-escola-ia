@@ -61,3 +61,10 @@ CREATE TABLE IF NOT EXISTS comunicados (
     data_envio DATETIME DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (turma_id) REFERENCES turmas(id)
 );
+CREATE TABLE IF NOT EXISTS logs_auditoria (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    usuario_email TEXT NOT NULL,
+    acao TEXT NOT NULL,
+    detalhes TEXT,
+    data_hora DATETIME DEFAULT CURRENT_TIMESTAMP
+);
