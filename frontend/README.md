@@ -27,11 +27,9 @@ Para apontar a interface a outra URL durante desenvolvimento, defina `CONNECTA_A
 
 - Comunicados: `GET /comunicados/historico` e `POST /comunicados/enviar` (multipart para permitir áudio).
 - Gestão: `GET /gestao/dashboard/resumo` e `POST /gestao/ia/assistente-anonimizado`.
-- SIEPE: `GET /siepe/turmas` e `POST /siepe/alunos`.
-- Portaria: o front espera `GET /portaria/historico` e `POST /portaria/acessos`, que precisam existir no back.
-- Alunos para o seletor da portaria: o front espera `GET /siepe/alunos`, ainda ausente na versão recebida.
-
-Na versão recebida, `backend/routers/portaria.py` registra novamente o prefixo `/siepe` e repete o router de `siepe.py`. Por isso, os fluxos de portaria e a listagem de alunos ainda não podem funcionar até o Alex corrigir e publicar essas rotas. A interface mostra o erro da API em vez de simular sucesso.
+- SIEPE: `GET /siepe/turmas`, `GET /siepe/alunos` e `POST /siepe/alunos`.
+- Portaria: `POST /portaria/acesso` registra aluno pela matrícula SIEPE; `POST /portaria/visitantes` registra entrada com documento, motivo e setor; `POST /portaria/visitantes/saida` registra a saída pelo documento.
+- Listagens de portaria: `GET /portaria/acessos/hoje` alimenta o painel; `GET /portaria/historico` aceita `data`, `tipo_pessoa`, `movimento`, `limite` e `offset` para filtros e paginação.
 
 Os endpoints atuais de autenticação retornam um token, mas as rotas de dados ainda não exigem esse token. Restrinja o serviço ao uso local até o back implementar autorização e CORS com origens permitidas.
 

@@ -53,7 +53,9 @@
     const options = students.map((student) => {
       const turma = student.turma || student.turma_nome || student.turma_id;
       const label = `${student.nome == null ? '' : String(student.nome)}${turma == null ? '' : ` — ${String(turma)}`}`;
-      return new Option(label, String(student.id));
+      const option = new Option(label, String(student.id));
+      option.dataset.matriculaSiepe = student.matricula_siepe == null ? '' : String(student.matricula_siepe);
+      return option;
     });
     if (!options.length) options.push(new Option('Cadastre um aluno primeiro', ''));
     select.replaceChildren(...options);

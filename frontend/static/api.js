@@ -5,8 +5,11 @@
     health: '/',
     classes: '/siepe/turmas',
     students: '/siepe/alunos',
-    accesses: '/portaria/acessos',
+    accesses: '/portaria/acesso',
+    todayAccesses: '/portaria/acessos/hoje',
     accessHistory: '/portaria/historico',
+    visitors: '/portaria/visitantes',
+    visitorExit: '/portaria/visitantes/saida',
     management: '/gestao/dashboard/resumo',
     assistant: '/gestao/ia/assistente-anonimizado',
     announcements: '/comunicados/historico',
@@ -100,7 +103,29 @@
     createClass: (item) => request(routes.classes, { method: 'POST', body: JSON.stringify(item) }),
     listStudents: () => request(routes.students),
     createStudent: (student) => request(routes.students, { method: 'POST', body: JSON.stringify(student) }),
-    createAccess: (access) => request(routes.accesses, { method: 'POST', body: JSON.stringify(access) }),
+    createAccess: (access) => {
+      if (access.tipo_pessoa === 'visitante') {
+        const path = access.movimento === 'saida' ? routes.visitorExit : routes.visitors;
+        const body = access.movimento === 'saida'
+          ? { documento: access.documento }
+          : {
+              nome: access.nome,
+              documento: access.documento,
+              motivo_visita: access.motivo_visita,
+              setor_destino: access.setor_destino
+            };
+        return request(path, { method: 'POST', body: JSON.stringify(body) });
+      }
+
+      return request(routes.accesses, {
+        method: 'POST',
+        body: JSON.stringify({
+          matricula_siepe: access.matricula_siepe,
+          tipo: access.movimento
+        })
+      });
+    },
+    listTodayAccesses: (limite) => request(`${routes.todayAccesses}${query({ limite })}`),
     listAccesses: (filters) => request(`${routes.accessHistory}${query(filters)}`),
     getIndicators: async () => {
       const summary = await getManagementSummary();

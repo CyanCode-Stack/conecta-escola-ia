@@ -21,7 +21,12 @@
         <label>Movimento<select name="movimento"><option value="entrada">Entrada</option><option value="saida">Saída</option></select></label>
       </div>
       <label id="campo-aluno">Aluno<select name="aluno_id" id="aluno-select"><option value="">Carregando alunos…</option></select></label>
-      <label id="campo-visitante" hidden>Nome do visitante<input name="nome_visitante" maxlength="150" autocomplete="off" placeholder="Digite o nome completo"></label>
+      <div id="campo-visitante" class="form-stack" hidden>
+        <label>Nome do visitante<input name="nome_visitante" maxlength="150" autocomplete="off" placeholder="Digite o nome completo"></label>
+        <label>Documento<input name="documento_visitante" maxlength="40" autocomplete="off" placeholder="Documento de identificação"></label>
+        <label>Motivo da visita<input name="motivo_visita" maxlength="200" autocomplete="off"></label>
+        <label>Setor de destino<input name="setor_destino" maxlength="120" autocomplete="off"></label>
+      </div>
       <button class="button button-primary submit-button" type="submit">Confirmar registro <span aria-hidden="true">→</span></button>
     </form>
     <div class="privacy-note"><span aria-hidden="true">⌑</span><p>Use somente dados fictícios enquanto o sistema estiver em desenvolvimento.</p></div>

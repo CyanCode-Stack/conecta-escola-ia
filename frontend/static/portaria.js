@@ -1,6 +1,7 @@
 (function () {
   const aviso = document.querySelector('#aviso');
   const tipoPessoa = document.querySelector('#tipo-pessoa');
+  const movimentoSelect = document.querySelector('[name="movimento"]');
   const alunoSelect = document.querySelector('#aluno-select');
   const turmaSelect = document.querySelector('#turma-select');
   const campoAluno = document.querySelector('#campo-aluno');
@@ -19,7 +20,7 @@
     // O limite é uma preferência local; o backend continua responsável pela consulta e validação.
     const limite = Number(ConectaPrefs.get('dashboardLimit')) || 10;
     document.querySelector('#recent-limit-label').textContent = String(limite);
-    ConectaDom.renderAccessRows(tableBody, await ConectaApi.listAccesses({ limite }), 'Nenhuma movimentação registrada hoje.');
+    ConectaDom.renderAccessRows(tableBody, await ConectaApi.listTodayAccesses(limite), 'Nenhuma movimentação registrada hoje.');
   }
 
   async function carregarIndicadores() {
@@ -35,10 +36,14 @@
     const visitante = tipoPessoa.value === 'visitante';
     campoAluno.hidden = visitante;
     campoVisitante.hidden = !visitante;
+    campoVisitante.querySelectorAll('input').forEach((input) => {
+      input.required = visitante && (input.name === 'documento_visitante' || movimentoSelect.value !== 'saida');
+    });
   }
   async function atualizarListas() { await Promise.all([carregarAcessos(), carregarIndicadores()]); }
 
   tipoPessoa.addEventListener('change', alternarPessoa);
+  movimentoSelect.addEventListener('change', alternarPessoa);
   document.querySelector('#form-aluno').addEventListener('submit', async (event) => {
     event.preventDefault();
     const form = event.currentTarget;
@@ -60,11 +65,29 @@
     const nomeVisitante = String(dadosForm.get('nome_visitante') || '').trim();
     const selectedStudent = alunoSelect.selectedOptions[0];
     const nome = visitante ? nomeVisitante : selectedStudent?.textContent.split(' — ')[0];
+    const documento = String(dadosForm.get('documento_visitante') || '').trim();
     if (!nome || (!visitante && !alunoSelect.value)) {
       mostrarAviso(visitante ? 'Informe o nome do visitante.' : 'Cadastre um aluno antes de registrar o acesso.', 'notice-error');
       return;
     }
-    const access = { tipo_pessoa: visitante ? 'visitante' : 'aluno', nome, movimento: dadosForm.get('movimento'), ...(!visitante ? { aluno_id: Number(alunoSelect.value) } : {}) };
+    if (visitante && !documento) {
+      mostrarAviso('Informe o documento do visitante.', 'notice-error');
+      return;
+    }
+    const access = visitante
+      ? {
+          tipo_pessoa: 'visitante',
+          nome,
+          documento,
+          motivo_visita: dadosForm.get('motivo_visita'),
+          setor_destino: dadosForm.get('setor_destino'),
+          movimento: dadosForm.get('movimento')
+        }
+      : {
+          tipo_pessoa: 'aluno',
+          matricula_siepe: selectedStudent?.dataset.matriculaSiepe,
+          movimento: dadosForm.get('movimento')
+        };
     try {
       await ConectaApi.createAccess(access);
       form.reset();
@@ -80,5 +103,6 @@
   });
 
   ConectaPrefs.startAutoRefresh(() => atualizarListas());
+  alternarPessoa();
   Promise.all([carregarAlunos(), carregarTurmas(), atualizarListas()]).catch((erro) => mostrarAviso(erro.message, 'notice-error'));
 })();

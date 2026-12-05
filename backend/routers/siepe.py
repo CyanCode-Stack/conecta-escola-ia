@@ -86,3 +86,14 @@ async def importar_planilha_siepe(arquivo: UploadFile = File(...), db: sqlite3.C
 
     db.commit()
     return {"mensagem": f"{importados} alunos importados do SIEPE com sucesso!"}
+@router.get("/alunos")
+def listar_alunos(db: sqlite3.Connection = Depends(get_db)):
+    alunos = db.execute("""
+        SELECT a.id, a.matricula_siepe, a.nome, a.turma_id, t.nome AS turma_nome,
+               a.responsavel_nome, a.responsavel_telefone
+        FROM alunos a
+        LEFT JOIN turmas t ON a.turma_id = t.id
+        WHERE a.ativo = 1
+        ORDER BY a.nome
+    """).fetchall()
+    return [dict(a) for a in alunos]

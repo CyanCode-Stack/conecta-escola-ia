@@ -1,26 +1,22 @@
-# Integração do front-end com o back-end
+# Integração do front-end com a API
 
-O front é servido por Flask em `127.0.0.1:5000` e consulta o FastAPI em `127.0.0.1:8000`. A base da API é definida por `CONNECTA_API_BASE`; as rotas ficam centralizadas em `static/api.js`.
+O Flask serve a interface em `127.0.0.1:5000`; o FastAPI atende em `127.0.0.1:8000`. Configure outra base da API com `CONNECTA_API_BASE`. Os caminhos e a adaptação dos dados ficam centralizados em `static/api.js`.
 
-## Rotas existentes no código recebido
+## Portaria
 
-| Uso no front | Rota do back | Estado |
+| Ação na interface | Endpoint | Contrato |
 |---|---|---|
-| Turmas para seletores | `GET /siepe/turmas` | Implementada |
-| Cadastro de aluno | `POST /siepe/alunos` | Implementada; exige matrícula, nome, turma_id, nome e telefone do responsável |
-| Indicadores e aulas | `GET /gestao/dashboard/resumo` | Implementada; o front adapta o formato retornado |
-| Consulta agregada da IA | `POST /gestao/ia/assistente-anonimizado` | Implementada; o front envia apenas a pergunta e mostra `resposta_ia` |
-| Criar comunicado | `POST /comunicados/enviar` | Implementada como `multipart/form-data`; grava mensagem e metadados no SQLite |
-| Histórico de comunicados | `GET /comunicados/historico` | Implementada; o front adapta `mensagem_texto` e `data_envio` |
-| Importar CSV SIEPE | `POST /siepe/importar-csv` | Implementada; método disponível no cliente, formulário visual ainda não adicionado |
+| Carregar alunos | `GET /siepe/alunos` | Retorna `id`, `matricula_siepe`, `nome` e turma; a matrícula é enviada ao registrar acesso. |
+| Registrar acesso de aluno | `POST /portaria/acesso` | JSON com `matricula_siepe` e `tipo` (`entrada` ou `saida`). |
+| Registrar entrada de visitante | `POST /portaria/visitantes` | JSON com `nome`, `documento`, `motivo_visita` e `setor_destino`. |
+| Registrar saída de visitante | `POST /portaria/visitantes/saida` | JSON com `documento` de uma entrada ativa. |
+| Movimentações de hoje | `GET /portaria/acessos/hoje?limite=10` | Retorna registros unificados de alunos e visitantes. |
+| Histórico | `GET /portaria/historico` | Aceita `data`, `tipo_pessoa`, `movimento`, `limite` e `offset`; retorna registros unificados para o histórico paginado. |
 
-## Bloqueios encontrados para Alex
+As listagens retornam `nome`, `tipo_pessoa`, `movimento` e `registrado_em`, formato consumido pela tabela da interface. Erros HTTP são exibidos no aviso da página; a interface não simula sucesso.
 
-1. `backend/routers/portaria.py` é uma cópia do router SIEPE: declara `prefix="/siepe"` e as mesmas rotas. Como `main.py` inclui os dois routers, não há endpoints `/portaria` nesta versão.
-2. Não existe `GET /siepe/alunos`, necessário para preencher o seletor de estudantes. O front espera essa rota.
-3. Definir e documentar o contrato para registrar/listar acessos de alunos e visitantes. O banco separa `acessos_portaria` e `visitantes`, então a resposta do histórico precisa unificar esses tipos ou oferecer rotas distintas.
-4. A API aceita arquivo de áudio e grava o caminho, mas ainda não há rota para servir/reproduzir esses arquivos. O mural marca essa limitação e oferece leitura de texto em voz alta.
-5. Os endpoints de dados não exigem o token retornado por `/auth/login`. Adicionar autenticação e autorização por perfil antes de uso com dados reais.
-6. O CORS permite qualquer origem. Limitar para o endereço do front em desenvolvimento e para os domínios aprovados antes de expor a API.
+## Outros módulos
 
-Os caminhos de Portaria em `static/api.js` são o contrato de trabalho esperado e devem ser ajustados quando Alex publicar o OpenAPI atualizado. Até essas rotas existirem, as telas mostram a falha HTTP recebida; não simulam sucesso.
+Turmas e cadastros usam `GET /siepe/turmas`, `POST /siepe/turmas` e `POST /siepe/alunos`. Gestão usa `GET /gestao/dashboard/resumo` e `POST /gestao/ia/assistente-anonimizado`. Comunicados usam `GET /comunicados/historico` e `POST /comunicados/enviar` como `multipart/form-data`; importar SIEPE usa `POST /siepe/importar-csv`.
+
+As rotas de dados ainda não exigem o token de autenticação. Restrinja o serviço ao uso local até o back implementar autorização e limitar o CORS às origens aprovadas.
