@@ -1,6 +1,6 @@
 (function () {
   // A interface fala apenas com a API FastAPI; ajuste rotas aqui quando o contrato evoluir.
-  const apiBase = window.CONNECTA_API_BASE || 'http://127.0.0.1:8000';
+ const apiBase = window.CONNECTA_API_BASE || 'http://127.0.0.1:8000';
   const routes = {
     health: '/',
     classes: '/siepe/turmas',
