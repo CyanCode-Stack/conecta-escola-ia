@@ -16,6 +16,9 @@
     const isDark = theme === 'dark' || (theme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
     document.documentElement.dataset.theme = isDark ? 'dark' : 'light';
     document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
+    // Visual apenas: acompanha a barra do navegador/PWA com o fundo do tema ativo.
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', isDark ? '#070B14' : '#0B1330');
   }
 
   function startAutoRefresh(callback) {
